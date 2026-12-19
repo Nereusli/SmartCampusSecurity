@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可视域面积计算功能演示</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        .content {
+            padding: 40px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        .feature-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .feature-desc {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        .implementation-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .implementation-title {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+        .usage-steps {
+            list-style: none;
+            padding: 0;
+        }
+        .usage-steps li {
+            background: white;
+            margin-bottom: 10px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .step-number {
+            background: #28a745;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .method-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .method-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            border: 2px solid #e9ecef;
+        }
+        .method-card.recommended {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+        .method-name {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .method-pros {
+            color: #28a745;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .method-cons {
+            color: #dc3545;
+            font-size: 14px;
+        }
+        .recommended-badge {
+            background: #28a745;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 可视域面积计算功能</h1>
+            <p>为 3D GIS Cesium Vue 项目实现的综合性摄像头可视区域分析工具</p>
+        </div>
+
+        <div class="content">
+            <!-- 功能特性 -->
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📐</div>
+                    <div class="feature-title">多种计算方法</div>
+                    <div class="feature-desc">
+                        提供网格采样法、多边形几何法、混合精确法三种不同的面积计算方法，满足不同精度和性能需求。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-title">精确地形分析</div>
+                    <div class="feature-desc">
+                        考虑地形高度对可见性的影响，使用 Cesium 射线投射技术进行准确的地形遮挡检测。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">实时计算</div>
+                    <div class="feature-desc">
+                        支持摄像头移动时的实时重新计算，提供防抖机制确保性能优化和用户体验。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">可视化展示</div>
+                    <div class="feature-desc">
+                        提供丰富的可视化选项，包括可见区域渲染、网格点显示、结果对比分析等。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <div class="feature-title">性能监控</div>
+                    <div class="feature-desc">
+                        实时显示计算时间、进度指示器，帮助用户了解不同方法的性能特征。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <div class="feature-title">结果导出</div>
+                    <div class="feature-desc">
+                        支持计算结果的JSON格式导出，包含完整的配置参数和分析数据。
+                    </div>
+                </div>
+            </div>
+
+            <!-- 实现概述 -->
+            <div class="implementation-section">
+                <h2 class="implementation-title">
+                    🛠️ 实现概述
+                </h2>
+                <p>本功能基于现有的 CoverageCalculator.js 和 ViewshedAnalysis.vue 组件，整合了多种面积计算算法，并创建了全新的用户界面组件。</p>
+
+                <h3>🏗️ 核心组件</h3>
+                <div class="code-block">
+ViewshedAreaCalculatorPanel.vue    # 主要的面积计算面板组件
+EnhancedViewshedAnalysis.vue       # 增强版可视域分析组件
+CoverageCalculator.js              # 现有的覆盖率计算引擎
+CameraViewshedAnalysis.js          # 摄像头可视域分析核心逻辑
+                </div>
+
+                <h3>📦 主要依赖</h3>
+                <div class="code-block">
+"cesium": "1.128",          # 3D 地理空间引擎
+"@turf/turf": "^7.2.0",    # 地理空间分析库
+"vue": "^3.5.13",           # Vue.js 框架
+"element-plus": "^2.9.10"   # UI 组件库
+                </div>
+            </div>
+
+            <!-- 计算方法对比 -->
+            <div class="implementation-section">
+                <h2 class="implementation-title">
+                    ⚖️ 计算方法对比
+                </h2>
+                <div class="method-comparison">
+                    <div class="method-card">
+                        <div class="method-name">
+                            🔗 网格采样法
+                        </div>
+                        <div class="method-pros">✅ 高度可配置的精度</div>
+                        <div class="method-pros">✅ 适合复杂地形</div>
+                        <div class="method-pros">✅ 支持可视化调试</div>
+                        <div class="method-cons">❌ 计算时间较长</div>
+                        <div class="method-cons">❌ 内存使用较高</div>
+                    </div>
+
+                    <div class="method-card recommended">
+                        <div class="method-name">
+                            📐 多边形几何法
+                            <span class="recommended-badge">推荐</span>
+                        </div>
+                        <div class="method-pros">✅ 计算速度快</div>
+                        <div class="method-pros">✅ 内存占用低</div>
+                        <div class="method-pros">✅ 结果稳定</div>
+                        <div class="method-cons">❌ 精度受限于简化假设</div>
+                    </div>
+
+                    <div class="method-card">
+                        <div class="method-name">
+                            🔄 混合精确法
+                        </div>
+                        <div class="method-pros">✅ 平衡精度和性能</div>
+                        <div class="method-pros">✅ 自适应优化</div>
+                        <div class="method-cons">❌ 复杂度较高</div>
+                        <div class="method-cons">❌ 参数调优困难</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使用步骤 -->
+            <div class="implementation-section">
+                <h2 class="implementation-title">
+                    📝 使用步骤
+                </h2>
+                <ol class="usage-steps">
+                    <li>
+                        <div class="step-number">1</div>
+                        <div>
+                            <strong>组件集成</strong><br>
+                            将 ViewshedAreaCalculatorPanel.vue 组件导入到您的项目中
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-number">2</div>
+                        <div>
+                            <strong>参数配置</strong><br>
+                            选择计算方法、设置网格分辨率、视距范围等参数
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-number">3</div>
+                        <div>
+                            <strong>摄像头设置</strong><br>
+                            通过点击选点或使用当前相机位置来设置分析参数
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-number">4</div>
+                        <div>
+                            <strong>执行计算</strong><br>
+                            点击"开始计算"按钮，系统将根据选择的方法进行面积计算
+                        </div>
+                    </li>
+                    <li>
+                        <div class="step-number">5</div>
+                        <div>
+                            <strong>结果分析</strong><br>
+                            查看计算结果、可视化展示，并可导出详细数据
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- 集成示例 -->
+            <div class="implementation-section">
+                <h2 class="implementation-title">
+                    💻 集成示例
+                </h2>
+                <div class="code-block">
+&lt;template&gt;
+  &lt;div class="app"&gt;
+    &lt;!-- Cesium 视窗 --&gt;
+    &lt;div id="cesiumContainer"&gt;&lt;/div&gt;
+    
+    &lt;!-- 增强可视域分析面板 --&gt;
+    &lt;EnhancedViewshedAnalysis 
+      v-if="showViewshedPanel"
+      :viewer="viewer"
+      @close="showViewshedPanel = false"
+    /&gt;
+    
+    &lt;!-- 或单独使用面积计算组件 --&gt;
+    &lt;ViewshedAreaCalculatorPanel
+      v-if="showAreaCalculator"
+      :viewer="viewer"
+      :camera="selectedCamera"
+      @results-updated="onAreaResults"
+    /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import * as Cesium from 'cesium'
+import EnhancedViewshedAnalysis from './components/analysis/Viewshed/EnhancedViewshedAnalysis.vue'
+import ViewshedAreaCalculatorPanel from './components/analysis/Viewshed/ViewshedAreaCalculatorPanel.vue'
+
+export default {
+  name: 'CesiumApp',
+  components: {
+    EnhancedViewshedAnalysis,
+    ViewshedAreaCalculatorPanel
+  },
+  data() {
+    return {
+      viewer: null,
+      showViewshedPanel: false,
+      showAreaCalculator: false,
+      selectedCamera: null
+    }
+  },
+  mounted() {
+    this.initializeCesium()
+  },
+  methods: {
+    initializeCesium() {
+      this.viewer = new Cesium.Viewer('cesiumContainer', {
+        terrainProvider: Cesium.createWorldTerrain()
+      })
+    },
+    onAreaResults(results) {
+      console.log('面积计算结果:', results)
+      // 处理计算结果
+    }
+  }
+}
+&lt;/script&gt;
+                </div>
+            </div>
+
+            <!-- 技术特点 -->
+            <div class="implementation-section">
+                <h2 class="implementation-title">
+                    🔬 技术特点
+                </h2>
+                <ul style="line-height: 1.8; color: #495057;">
+                    <li><strong>模块化设计:</strong> 可单独使用面积计算功能或集成到现有可视域分析中</li>
+                    <li><strong>性能优化:</strong> 防抖机制、进度指示、后台计算等确保用户体验</li>
+                    <li><strong>精度可控:</strong> 多种算法提供不同精度级别，用户可根据需求选择</li>
+                    <li><strong>地形感知:</strong> 充分利用 Cesium 的地形数据进行真实的可见性分析</li>
+                    <li><strong>扩展性强:</strong> 易于添加新的计算方法和可视化选项</li>
+                    <li><strong>数据完整:</strong> 提供详细的计算元数据和性能指标</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

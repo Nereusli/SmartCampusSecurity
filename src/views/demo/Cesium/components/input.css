@@ -1,0 +1,28 @@
+/* Tailwind CSS 指令 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 全局基础样式 */
+@layer base {
+  html {
+    @apply text-base;
+  }
+  body {
+    @apply m-0 p-0 font-sans bg-background text-foreground;
+  }
+}
+
+/* 全局组件样式 */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-md transition-colors;
+  }
+}
+
+/* 测试样式，确保 Tailwind 加载 */
+@layer utilities {
+  .tw-test {
+    @apply text-blue-500 bg-gray-200 p-4 rounded-lg;
+  }
+}
